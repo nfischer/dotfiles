@@ -129,18 +129,14 @@ source ~/.zplug/init.zsh
 zplug 'lib/completion',            from:oh-my-zsh
 zplug 'lib/directories',           from:oh-my-zsh
 zplug 'lib/functions',             from:oh-my-zsh
-zplug 'lib/history',               from:oh-my-zsh
+zplug 'lib/history',               from:oh-my-zsh         # +2 ms prompt
 zplug 'lib/key-bindings',          from:oh-my-zsh
-zplug 'lib/nvm',                   from:oh-my-zsh
-zplug 'lib/spectrum',              from:oh-my-zsh
-zplug 'lib/termsupport',           from:oh-my-zsh
-zplug 'lib/theme-and-appearance',  from:oh-my-zsh
 zplug 'plugins/command-not-found', from:oh-my-zsh
 zplug 'plugins/git',               from:oh-my-zsh
-zplug 'plugins/npm',               from:oh-my-zsh
 zplug 'plugins/git-extras',        from:oh-my-zsh
 zplug 'plugins/gitfast',           from:oh-my-zsh
 zplug 'plugins/golang',            from:oh-my-zsh
+zplug 'plugins/npm',               from:oh-my-zsh
 zplug 'plugins/nvm',               from:oh-my-zsh
 zplug 'plugins/pip',               from:oh-my-zsh
 zplug 'plugins/repo',              from:oh-my-zsh
@@ -148,8 +144,8 @@ zplug 'plugins/rust',              from:oh-my-zsh
 zplug 'gradle/gradle-completion'
 zplug 'romkatv/powerlevel10k', as:theme, depth:1
 zplug 'romkatv/zsh-defer'
-zplug 'romkatv/zsh-prompt-benchmark'
-zplug 'zsh-users/zsh-autosuggestions'
+# zplug 'romkatv/zsh-prompt-benchmark'
+zplug 'zsh-users/zsh-autosuggestions',            defer:2 # +20 ms prompt
 zplug 'zsh-users/zsh-completions'
 zplug 'zsh-users/zsh-syntax-highlighting',        defer:2
 
@@ -160,6 +156,7 @@ fi
 
 # zplug 'plugins/safe-paste',   from:oh-my-zsh
 
+zstyle ':omz:plugins:nvm' lazy yes
 zplug load
 
 # }}}
