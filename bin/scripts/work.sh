@@ -35,7 +35,9 @@ work_helper() {
 
   for root in "${WORK_ROOTS[@]}"; do
     root="$(remove_trailing_slash "${root}")"
-    cd "${root}/${dir}/src" &>/dev/null && return 0
+    if [ -d "${root}/${dir}/src" ] && [ -f "${root}/${dir}/.gclient" ]; then
+      cd "${root}/${dir}/src" &>/dev/null && return 0
+    fi
     cd "${root}/${dir}" &>/dev/null && return 0
   done
   echo "Could not find ${dir}" >&2
